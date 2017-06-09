@@ -6,6 +6,7 @@ This is under construction. It is a shortened and simplified version of the guid
 
 ## Naming
 In general, naming should be as follows:
+
 |Element type  | Formatting guide  | Part of speech | Example|
 |---|---|---|---|
 |Package  | All lower case, single word  |  noun|
