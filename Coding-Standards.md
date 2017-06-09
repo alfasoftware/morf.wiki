@@ -7,7 +7,7 @@ This is under construction. It is a shortened and simplified version of the guid
 ## Naming
 In general, naming should be as follows:
 Element type  | Formatting guide  | Part of speech | Example
---|---|--|--
+---|---|---|---
 Package  | All lower case, single word  |  noun
 Class  | Capitalize each word, capitalize first letter.  |  noun or noun phrase | `org.alfasoftware.morf.jdbc`
 Interface  | Capitalize each word, capitalize first letter.  |  verb/noun phrase or adjective | `UpgradeStep`, `HasCleanup`
