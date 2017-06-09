@@ -4,16 +4,17 @@ The following standards will be applied to all new pull requests.  They are not 
 
 ## Naming
 In general, naming should be as follows:
-Element type  | Formatting guide  | Part of speech | Example
---|---|--|--
-Package  | All lower case, single word  |  noun
-Class  | Capitalize each word, capitalize first letter.  |  noun or noun phrase | `org.alfasoftware.morf.jdbc`
-Interface  | Capitalize each word, capitalize first letter.  |  verb/noun phrase or adjective | `UpgradeStep`, `HasCleanup`
-Method  | Capitalize each word, except first which is lower case. The `get`, `is` and `set` prefixes should be avoided for methods which are not property accessors/mutators.  Adhere to the [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single_responsibility_principle). If your method is hard to describe, it probably needs breaking up.  |  verb or verb/noun phrase | `frobnicateSplines()`, `run()`
-Accessors, mutators | Property accessors/mutators ("getter" and "setter" methods) should use normal JavaBean conventions. | -- | `getFoo()`, `setFoo(...)`, `isFooable()`
-Variables, fields  | Capitalize each word, except first which is lower case.   |  noun (singular) | `i`, `j`, `currentItem`
-Constants  |  All upper case, separate words with underscore. |  noun or adjective/noun phrase | `BUFFER_SIZE`
-Exceptions  |  As class syntax, with `Exception` suffix. |  noun or adjective/noun phrase | `InsufficientCapacityException`
+
+|Element type  | Formatting guide  | Part of speech | Example|
+|---|---|---|---|
+|Package  | All lower case, single word  |  noun|`org.alfasoftware.morf.jdbc`|
+|Class  | Capitalize each word, capitalize first letter.  |  noun or noun phrase | `SqlStatementExecutor` |
+Interface  | Capitalize each word, capitalize first letter.  |  verb/noun phrase or adjective | `UpgradeStep`, `HasCleanup`|
+|Method  | Capitalize each word, except first which is lower case. The `get`, `is` and `set` prefixes should be avoided for methods which are not property accessors/mutators.  Adhere to the [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single_responsibility_principle). If your method is hard to describe, it probably needs breaking up.  |  verb or verb/noun phrase | `frobnicateSplines()`, `run()`|
+|Accessors, mutators | Property accessors/mutators ("getter" and "setter" methods) should use normal JavaBean conventions. | -- | `getFoo()`, `setFoo(...)`, `isFooable()`|
+|Variables, fields  | Capitalize each word, except first which is lower case.   |  noun (singular) | `i`, `j`, `currentItem`|
+|Constants  |  All upper case, separate words with underscore. |  noun or adjective/noun phrase | `BUFFER_SIZE`|
+|Exceptions  |  As class syntax, with `Exception` suffix. |  noun or adjective/noun phrase | `InsufficientCapacityException`|
 
 ## Formatting
 All code should use UTF-8 and be saved with trailing spaces removed.
