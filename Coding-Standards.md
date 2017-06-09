@@ -9,8 +9,8 @@ In general, naming should be as follows:
 
 |Element type  | Formatting guide  | Part of speech | Example|
 |---|---|---|---|
-|Package  | All lower case, single word  |  noun|
-|Class  | Capitalize each word, capitalize first letter.  |  noun or noun phrase | `org.alfasoftware.morf.jdbc`|
+|Package  | All lower case, single word  |  noun|`org.alfasoftware.morf.jdbc`|
+|Class  | Capitalize each word, capitalize first letter.  |  noun or noun phrase | `SqlStatementExecutor` |
 Interface  | Capitalize each word, capitalize first letter.  |  verb/noun phrase or adjective | `UpgradeStep`, `HasCleanup`|
 |Method  | Capitalize each word, except first which is lower case. The `get`, `is` and `set` prefixes should be avoided for methods which are not property accessors/mutators.  Adhere to the [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single_responsibility_principle). If your method is hard to describe, it probably needs breaking up.  |  verb or verb/noun phrase | `frobnicateSplines()`, `run()`|
 |Accessors, mutators | Property accessors/mutators ("getter" and "setter" methods) should use normal JavaBean conventions. | -- | `getFoo()`, `setFoo(...)`, `isFooable()`|
