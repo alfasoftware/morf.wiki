@@ -1,8 +1,6 @@
 # Coding Standards
 
-The following standards will be applied to all new pull requests.  They are not necessarily followed religiously in all existing code (there is still a great deal of tidying going on), so please don't assume that you can copy examples.
-
-This is under construction. It is a shortened and simplified version of the guide used internally by Alfa.
+The following standards will be applied to all new pull requests.  They are not necessarily followed religiously in all existing code (there is still a great deal of tidying going on), so please don't assume that you can copy examples.  This page is a shortened and simplified version of the guide used internally by Alfa.
 
 ## Naming
 In general, naming should be as follows:
@@ -95,23 +93,58 @@ Anything that *is* made public will be evaluated as an API for long term-support
 We aim towards the smallest possible API footprint.
 
 ## Exceptions
+### Squashing
+In utility libraries such as Morf, there should rarely ever be a need to squash exceptions:
+~~~~~
+try {
+  frobnicateSplines();
+} catch (Exception e) {
+  log.error("Failed frobnication", e)
+}
+~~~~~
+Generally, exceptions should be allowed to propagate.  However, as above, if you ever *do* squash an exception, at the very least log it.
+
 ### Standard Exceptions
 Use standard library exceptions where appropriate and where they make sense. Only define new exceptions if there is a need to differentiate them from the standard library ones or if there isn't a meaningful standard exception.
 
 ### Checked Exceptions
-Checked exceptions should not be included in method signatures.  If a checked exception is caught and should be propagated, wrap it in a `RuntimeException`.
+Checked exceptions should usually not be included in method signatures.  If a checked exception is caught and should be propagated, wrap it in a `RuntimeException`.  Guice's `Throwables` has some useful utilities for this.
 
 This should apply to all categories of I/O exception (e.g. `SqlException` or `IOException`) or reflection exceptions (e.g. `IllegalAccessException`), which rarely represent anything recoverable at the low level.
 
-Possible exceptions:
+There are a few cases worthy of special consideration, though:
 
-- `SqlRecoverableException` descendents: Transient SQL exceptions may be recoverable, but rarely without rolling back the current transaction. In this case, we usually just check the cause chain to determine if a white list of known-recoverable exceptions are involved.  This is preferably to forcing every method between the cause and the outside of the transaction to propagate checked exceptions.
-- `InterruptedException` - if a thread may actually be interrupted for valid reasons, this needs careful consideration.  There is a great deal of guidance out there on this subject, but in short: some leeway may be given if appropriate.
+#### `SqlRecoverableException`
+
+Descendents usually represent transient database issues which may be retriable.
+
+In our experience these are rarely safely retried without rolling back the current transaction. In this case, we usually let a wrapping `RuntimeException` propagate out of the transaction, then check the `Exception.getCause()` chain to determine if a white list of known-recoverable checked exceptions are involved anywhere in the stack.  If so, the transaction can be retried.
+
+This is usually preferable to forcing every method between the cause and the outside of the transaction to propagate checked exceptions, but some leeway may be given in some cases.
+
+#### `InterruptedException`
+
+If a thread may actually be interrupted for valid reasons, this needs careful consideration.  There is a great deal of guidance out there on this subject, so valid arguments are welcome.
+
+ We tend towards resetting the *interrupted* flag and propagating a `RuntimeException`:
+
+~~~~
+try {
+  Thread.sleep(1000);
+} catch (InterruptedException e) {
+  Thread.currentThread().interrupt();
+  throw new RuntimeException(e);
+}
+~~~~
+
+The interrupted flag can then be checked higher up the stack to determine if processing should be aborted.
 
 ## Logging
 Morf currently uses **Log4J** (although this may change prior to 1.0.0).
 
-Be judicious in the use of `INFO` level logging.  If there is a cost in constructing the debug string, ensure that `TRACE` and `DEBUG` logging is wrapped appriately:
+Be judicious in the use of `INFO` level logging.  Excessive logging is a performance drag.
+
+If there is a cost in constructing the debug string, ensure that `TRACE` and `DEBUG` logging is wrapped appriately:
 
 ~~~~
 if (log.isDebugEnabled()) log.debug(createComplexString(foo));
