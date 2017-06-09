@@ -1,1 +1,0 @@
-&copy; Alfa Financial Software
