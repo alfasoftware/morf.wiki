@@ -1,5 +1,3 @@
-# Coding Standards
-
 The following standards will be applied to all new pull requests.  They are not necessarily followed religiously in all existing code (there is still a great deal of tidying going on), so please don't assume that you can copy examples.  This page is a shortened and simplified version of the guide used internally by Alfa.
 
 ## Naming
@@ -177,6 +175,3 @@ A collection of other rules we live by:
 - Be careful when making a class `final`. It makes mocking much harder.  Generally use `final` on "value type" classes only.  This also applies to `final` methods.
 - Avoid `float` and `double` for anything which requires a precise number (e.g. currency amounts or pretty much any number from a database field!).  Floating point arithmetic is almost certainly not your friend.  See `BigDecimal`.
 - Use `long` instead of `int` for any integer value which could grow large.
-
-___
-&copy; 2017 Alfa Financial Software
