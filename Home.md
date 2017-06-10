@@ -15,6 +15,3 @@ As we work on those, we will be expanding the [Start here](Start-Here.md) part o
 ## Contributing
 
 We are doing this work in the open, because we believe this is the right thing to do.  Please [get involved](Contributing.md) if you would like to help steer the project at this early stage.
-
-___
-&copy; 2017 Alfa Financial Software
