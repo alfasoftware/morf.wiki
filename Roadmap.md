@@ -1,5 +1,3 @@
-# Roadmap
-
 Morf has only recently been decoupled from [Alfa Systems](https://www.alfasystems.com/eu/product), our core product.  We wanted to move development into the open as soon as possible, but that means there are many issues we need to resolve before it can be considered for a 1.0.0 release.
 
 The following are under active development.
@@ -24,7 +22,7 @@ Wee need to remove the Guice, JXL and XPP3 dependencies from morf-core, possibly
 
 ## Immutable DSL
 
-Currently, most elements of the SQL DSL are mutable.  This is one of those things that occurred organically over time to make the DSL read more cleanlu, but which has increasingly looked out of place.  It also prevents a number of performance optimisations.
+Currently, most elements of the SQL DSL are mutable.  This is one of those things that occurred organically over time to make the DSL read more cleanly, but which has increasingly looked out of place.  It also prevents a number of performance optimisations.
 
 All SQL dialect elements need to be made immutable, allowing us to resolve some unpleasant API side-effects.  Once this is done, we can significantly improve caching and performance.
 
@@ -43,6 +41,3 @@ Currently we force a log4j dependency on applications.  There's no need.
 ## Javadoc sweep
 
 Much of the documentation is lacking or incorrect.
-
-___
-&copy; 2017 Alfa Financial Software
