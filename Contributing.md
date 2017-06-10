@@ -1,4 +1,3 @@
-# Contributing
 Thankyou for expressing an interest in helping us create Morf.  It's greatly appreciated.  Please have a read below.
 
 ## Bug reports, feature requests
@@ -24,6 +23,3 @@ No new features will be added without advance design and approval, and no featur
 - Please check the [roadmap](Roadmap.md) and [issues](https://github.com/alfasoftware/morf/issues) to see if someone else is already working on it.
 - If not, please start a discussion on the [mailing list](http://mailinglist) so the community can agree on the requirement and approach, and eventually assist you with the design.
 - During this process, you can create a new issue to track the feature.
-
-___
-&copy; 2017 Alfa Financial Software
