@@ -72,7 +72,7 @@ All classes must include the Apache 2.0 licence masthead *prior* to the package 
 A class may also contain general comments for developers changing the inner workings of the class that are not relevant to developers using it. These comments should go inside the class after the declaration and should not form part of the javadoc section. Such comments may include:
 
 -	**Technical notes** (but please consider adding something to the Wiki and link to it)
--	**Known bugs or problems** (please, please raise an issue and link to it. The `// TODO` or `// FIXME` prefixes should be used so that it also appears as a Task on some IDEs).  In general, avoid pushing code with `FIXME` - use this to track tasks *prior* to a push.
+-	**Known bugs or problems** (please, please raise an issue and link to it. The `// TODO` or `// FIXME` prefixes should be used so that it also appears as a Task on some IDEs).
 -	**Notes on workarounds in use** (again, should also be documented)
 -	**Notes on unusual or complex implementations**
 
