@@ -8,13 +8,13 @@ For genuine bugs, please [check to see if it's already been reported](https://gi
 
 ## Pull requests
 
-All new contributors will be asked to sign our [Contributor Agreement](Contributor-Agreement.md) as part of the pull request approval process.  Please read this first.
+All new contributors will be asked to sign our [Contributor Agreement](Contributor-Agreement) as part of the pull request approval process.  Please read this first.
 
-Please also make sure you have read the [coding standards](Coding-Standards.md).
+Please also make sure you have read the [coding standards](Coding-Standards).
 
 ### Bug fixes & documentation improvements
 
-Bug fixes, documentation improvements etc are extremely welcome and will usually be approved as long as they pass our [coding standards](Coding-Standards.md).
+Bug fixes, documentation improvements etc are extremely welcome and will usually be approved as long as they pass our [coding standards](Coding-Standards).
 
 ### New features
 
