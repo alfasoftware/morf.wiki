@@ -20,6 +20,6 @@ Bug fixes, documentation improvements etc are extremely welcome and will usually
 
 No new features will be added without advance design and approval, and no feature pull requests without an associated issue.
 
-- Please check the [roadmap](Roadmap.md) and [issues](https://github.com/alfasoftware/morf/issues) to see if someone else is already working on it.
+- Please check the [roadmap](Roadmap) and [issues](https://github.com/alfasoftware/morf/issues) to see if someone else is already working on it.
 - If not, please start a discussion on the [mailing list](http://mailinglist) so the community can agree on the requirement and approach, and eventually assist you with the design.
 - During this process, you can create a new issue to track the feature.
