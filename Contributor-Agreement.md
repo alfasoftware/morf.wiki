@@ -18,7 +18,7 @@ We will accept contributions from individuals, but need you to ensure that any e
 
 The contributor agreement can be downloaded from [here](https://alfasoftware.github.io/AlfaContributorAgreement-v1.0.pdf).
 
-There are several ways you can sign it:
+To sign it:
 
 1. [Download the agreement as a PDF](https://alfasoftware.github.io/AlfaContributorAgreement-v1.0.pdf)
 1. Print it, sign it, scan it, email it to us: opensource@alfasoftware.org
