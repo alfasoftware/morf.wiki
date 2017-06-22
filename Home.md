@@ -1,4 +1,4 @@
-![Alfa Morf](morf.png)
+![Alfa Morf](../morf.png)
 
 ## Status
 
