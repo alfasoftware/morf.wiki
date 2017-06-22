@@ -2,9 +2,7 @@ Thankyou for expressing an interest in helping us create Morf.  It's greatly app
 
 ## Bug reports, feature requests
 
-If you are unsure of whether the behaviour you have encountered is a bug, please start a discussion on the [mailing list](http://mailinglist).
-
-For genuine bugs, please [check to see if it's already been reported](https://github.com/alfasoftware/morf/issues). If not, feel free to raise a new issue.
+Please [check to see if it's already been reported](https://github.com/alfasoftware/morf/issues). If not, feel free to raise a new issue.
 
 ## Pull requests
 
@@ -21,5 +19,6 @@ Bug fixes, documentation improvements etc are extremely welcome and will usually
 No new features will be added without advance design and approval, and no feature pull requests without an associated issue.
 
 - Please check the [roadmap](Roadmap) and [issues](https://github.com/alfasoftware/morf/issues) to see if someone else is already working on it.
-- If not, please start a discussion on the [mailing list](http://mailinglist) so the community can agree on the requirement and approach, and eventually assist you with the design.
-- During this process, you can create a new issue to track the feature.
+- Create a new [issue](https://github.com/alfasoftware/morf/issues), explaining your idea, so the community can discuss the requirements and approach. Once there is agreement, you will be welcome to submit a pull request with the changes.
+
+A mailing list will be added soon to make discussions easier.
