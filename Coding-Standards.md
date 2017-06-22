@@ -1,5 +1,3 @@
-# Coding Standards
-
 The following standards will be applied to all new pull requests.  They are not necessarily followed religiously in all existing code (there is still a great deal of tidying going on), so please don't assume that you can copy examples.  This page is a shortened and simplified version of the guide used internally by Alfa.
 
 ## Naming
@@ -74,7 +72,7 @@ All classes must include the Apache 2.0 licence masthead *prior* to the package 
 A class may also contain general comments for developers changing the inner workings of the class that are not relevant to developers using it. These comments should go inside the class after the declaration and should not form part of the javadoc section. Such comments may include:
 
 -	**Technical notes** (but please consider adding something to the Wiki and link to it)
--	**Known bugs or problems** (please, please raise an issue and link to it. The `// TODO` or `// FIXME` prefixes should be used so that it also appears as a Task on some IDEs).  In general, avoid pushing code with `FIXME` - use this to track tasks *prior* to a push.
+-	**Known bugs or problems** (please, please raise an issue and link to it. The `// TODO` or `// FIXME` prefixes should be used so that it also appears as a Task on some IDEs).
 -	**Notes on workarounds in use** (again, should also be documented)
 -	**Notes on unusual or complex implementations**
 
@@ -109,7 +107,7 @@ Generally, exceptions should be allowed to propagate.  However, as above, if you
 Use standard library exceptions where appropriate and where they make sense. Only define new exceptions if there is a need to differentiate them from the standard library ones or if there isn't a meaningful standard exception.
 
 ### Checked Exceptions
-Checked exceptions should usually not be included in method signatures.  If a checked exception is caught and should be propagated, wrap it in a `RuntimeException`.  Guice's `Throwables` has some useful utilities for this.
+Checked exceptions should usually not be included in method signatures.  If a checked exception is caught and should be propagated, wrap it in a `RuntimeException`.  Guava's `Throwables` has some useful utilities for this.
 
 This should apply to all categories of I/O exception (e.g. `SqlException` or `IOException`) or reflection exceptions (e.g. `IllegalAccessException`), which rarely represent anything recoverable at the low level.
 
@@ -177,6 +175,3 @@ A collection of other rules we live by:
 - Be careful when making a class `final`. It makes mocking much harder.  Generally use `final` on "value type" classes only.  This also applies to `final` methods.
 - Avoid `float` and `double` for anything which requires a precise number (e.g. currency amounts or pretty much any number from a database field!).  Floating point arithmetic is almost certainly not your friend.  See `BigDecimal`.
 - Use `long` instead of `int` for any integer value which could grow large.
-
-___
-&copy; 2017 Alfa Financial Software
