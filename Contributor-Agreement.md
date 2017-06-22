@@ -21,8 +21,8 @@ The contributor agreement can be downloaded from [here](https://alfasoftware.git
 To sign it:
 
 1. [Download the agreement as a PDF](https://alfasoftware.github.io/AlfaContributorAgreement-v1.0.pdf)
-1. Print it, sign it, scan it, email it to us: opensource@alfasoftware.org
-1. Electronically sign the PDF with a tool of your choice. We will endeavour to accept all reasonable forms of electronic signature, but reserve the right to refuse formats we do not recognise. For example: Signatures with Acrobat Reader's "fill and sign" feature are acceptable.
+1. _Either_ print it, sign it, scan it and email it to us at opensource@alfasoftware.org
+1. _Or_ electronically sign the PDF with a tool of your choice. We will endeavour to accept all reasonable forms of electronic signature, but reserve the right to refuse formats we do not recognise. For example: Signatures with Acrobat Reader's "fill and sign" feature are acceptable.
 
 ## Acknowledgement
 
