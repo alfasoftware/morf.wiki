@@ -158,7 +158,7 @@ Unit tests are run as part of the Maven build.  We also run **FindBugs**, **PMD*
 
 Unit tests should be written using **JUnit** and mocking performed using **Mockito**.  Both dependencies are pulled in by Maven by default.
 
-How to write "good" unit tests is outside the scope of this guide.  Please post on the [mailing list](http://mailinglist) if you would like some specific advice.
+How to write "good" unit tests is outside the scope of this guide.  Please ask if you would like some specific advice.
 
 As Morf is so heavily geared around database access, many of the existing tests are database backed (by default, using an in-memory H2 database) and thus halfway between unit and integration tests (e.g. `TestSqlStatements`, `AbstractTestSqlDialect`).  This is deliberate and has worked well up to now, but suggestions for improvements are always welcome.
 
