@@ -32,20 +32,47 @@ import static org.alfasoftware.morf.metadata.SchemaUtils.table;
 import static org.alfasoftware.morf.upgrade.db.DatabaseUpgradeTableContribution.deployedViewsTable;
 import static org.alfasoftware.morf.upgrade.db.DatabaseUpgradeTableContribution.upgradeAuditTable;
 ...
+Schema targetSchema = schema(
+  deployedViewsTable(),
+  upgradeAuditTable(),
+  table("Test1").columns(
+    column("id", BIG_INTEGER).autoNumbered(1),
+    column("val", STRING, 100)
+  ),
+  table("Test2").columns(
+    column("id", BIG_INTEGER).autoNumbered(1),
+    column("val", STRING, 100)
+  )
+);
+```
 
-    // Define the target database schema (baseline)
-    Schema targetSchema = schema(
-      deployedViewsTable(),
-      upgradeAuditTable(),
-      table("Test1").columns(
-        column("id", BIG_INTEGER).autoNumbered(1),
-        column("val", STRING, 100)
-      ),
-      table("Test2").columns(
-        column("id", BIG_INTEGER).autoNumbered(1),
-        column("val", STRING, 100)
-      )
-    );
+This defines two tables called `Test1` and `Test2`.  It doesn't actually do anything though.
+
+## Specify database connection
+
+The simplest way to specify connection details is using a `ConnectionResourcesBean`.  We will use an in-memory H2 database.
+
+```
+ConnectionResourcesBean connectionResources = new ConnectionResourcesBean();
+connectionResources.setDatabaseType("H2");
+connectionResources.setHostName("localhost");
+connectionResources.setDatabaseName("test");
+connectionResources.setUserName("test");
+connectionResources.setPassword("test");
+```
+
+## Deploy the initial schema
+
+To connect to the empty in-memory DB and deploy the initial schema, add the following:
+
+```
+Deployment.deploySchema(targetSchema, new HashSet<Class<? extends UpgradeStep>>(), connectionResources);
+```
+
+Add the following afterwards to open the H2 inspector so you can see the database schema:
+
+```
+new H2DatabaseInspector(connectionResources).inspect();
 ```
 
 ## The final code
@@ -84,7 +111,7 @@ public class MorfDeploy {
 
   public static void main(String[] args) throws SQLException {
 
-    // Define the target database schema (baseline)
+    // Define the target database schema
     Schema targetSchema = schema(
       deployedViewsTable(),
       upgradeAuditTable(),
