@@ -66,10 +66,10 @@ connectionResources.setPassword("test");
 To connect to the empty in-memory DB and deploy the initial schema, add the following:
 
 ```
-Deployment.deploySchema(
-  targetSchema,
-  new HashSet<Class<? extends UpgradeStep>>(),
-  connectionResources);
+// No initial upgrades
+Collection<Class<? extends UpgradeStep>> upgradeSteps = new HashSet<>();
+
+Deployment.deploySchema(targetSchema, upgradeSteps, connectionResources);
 ```
 
 Add the following afterwards to open the H2 inspector so you can see the database schema:
@@ -87,9 +87,24 @@ We're now going to take our start position and upgrade it.  Remember, we're work
 Firstly, we must define a new schema which represents our new target.  We do this by extending the previous one:
 
 ```
+// Define a composite schema
+targetSchema = schema(
+    targetSchema, // Combining this
+    schema(       // And this
+      table("Test3").columns(
+        column("id", BIG_INTEGER).autoNumbered(1),
+        column("val", STRING, 100)
+      )
+    ),
+    schema(       // And this
+      view("Test3View", select().from("Test3"))
+    )
+  );
 ```
 
-Add the following inner class to define an upgrade:
+Note that we have defined both a new table and a new view.  Views are created automatically as required - no upgrade steps are needed.  However, we now need to define an upgrade to create the `Test3` table.
+
+Add the following inner class to define the upgrade:
 
 ```
 import static org.alfasoftware.morf.sql.SqlUtils.field;
@@ -134,18 +149,17 @@ import static org.alfasoftware.morf.sql.SqlUtils.tableRef;
   }
 ```
 
-Define a collection of all upgrades in the application:
+Add your upgrade to the "master" list of upgrades:
 
 ```
-Collection<Class<? extends UpgradeStep>> upgradeSteps = new HashSet<>();
 upgradeSteps.add(CreateTest3.class);
 ```
 
-Now 
-
-And finally run the upgrade:
+And finally run the upgrade and view your handiwork:
 
 ```
+new SqlScriptExecutorProvider(connectionResources).get().execute(Upgrade.createPath(targetSchema, upgradeSteps, connectionResources).getSql());
+new H2DatabaseInspector(connectionResources).inspect();
 ```
 
 ## The final code
