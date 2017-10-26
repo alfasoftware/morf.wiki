@@ -66,13 +66,86 @@ connectionResources.setPassword("test");
 To connect to the empty in-memory DB and deploy the initial schema, add the following:
 
 ```
-Deployment.deploySchema(targetSchema, new HashSet<Class<? extends UpgradeStep>>(), connectionResources);
+Deployment.deploySchema(
+  targetSchema,
+  new HashSet<Class<? extends UpgradeStep>>(),
+  connectionResources);
 ```
 
 Add the following afterwards to open the H2 inspector so you can see the database schema:
 
 ```
 new H2DatabaseInspector(connectionResources).inspect();
+```
+
+You should see that your schema has been deployed.
+
+## Add an upgrade
+
+We're now going to take our start position and upgrade it.  Remember, we're working with an in-memory DB, so _append_ the following to your existing code so it starts with the deployed schema from the previous exercise.
+
+Firstly, we must define a new schema which represents our new target.  We do this by extending the previous one:
+
+```
+```
+
+Add the following inner class to define an upgrade:
+
+```
+import static org.alfasoftware.morf.sql.SqlUtils.field;
+import static org.alfasoftware.morf.sql.SqlUtils.insert;
+import static org.alfasoftware.morf.sql.SqlUtils.select;
+import static org.alfasoftware.morf.sql.SqlUtils.tableRef;
+...
+  @Sequence(1496853841)
+  @UUID("d962f6d0-6bfe-4c9f-847b-6319ad99ba54")
+  @Version("0.0.1")
+  public static final class CreateTest3 implements UpgradeStep {
+
+    @Override
+    public String getJiraId() {
+      return "FOO-1";
+    }
+
+    @Override
+    public String getDescription() {
+      return "Create table Test3";
+    }
+
+    @Override
+    public void execute(SchemaEditor schema, DataEditor data) {
+      schema.addTable(
+        table("Test3").columns(
+          column("id", BIG_INTEGER).autoNumbered(1),
+          column("val", STRING, 100)
+        )
+      );
+      data.executeStatement(
+        insert()
+        .into(tableRef("Test3"))
+        .from(
+          select(
+            field("id"),
+            field("val"))
+          .from("Test1")
+        )
+      );
+    }
+  }
+```
+
+Define a collection of all upgrades in the application:
+
+```
+Collection<Class<? extends UpgradeStep>> upgradeSteps = new HashSet<>();
+upgradeSteps.add(CreateTest3.class);
+```
+
+Now 
+
+And finally run the upgrade:
+
+```
 ```
 
 ## The final code
