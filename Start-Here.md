@@ -11,6 +11,35 @@ You will need the following on your classpath:
 * `morf-core.jar`
 * The JAR for your target database platform.  If you want to just play without needing to set up a physical database, just use `morf-h2.jar` to use an in-memory database.
 
+## Define your schema
+
+Create a class with a `main` method, and add the following:
+
+```
+import static org.alfasoftware.morf.metadata.DataType.BIG_INTEGER;
+import static org.alfasoftware.morf.metadata.DataType.STRING;
+import static org.alfasoftware.morf.metadata.SchemaUtils.column;
+import static org.alfasoftware.morf.metadata.SchemaUtils.schema;
+import static org.alfasoftware.morf.metadata.SchemaUtils.table;
+import static org.alfasoftware.morf.upgrade.db.DatabaseUpgradeTableContribution.deployedViewsTable;
+import static org.alfasoftware.morf.upgrade.db.DatabaseUpgradeTableContribution.upgradeAuditTable;
+...
+
+    // Define the target database schema (baseline)
+    Schema targetSchema = schema(
+      deployedViewsTable(),
+      upgradeAuditTable(),
+      table("Test1").columns(
+        column("id", BIG_INTEGER).autoNumbered(1),
+        column("val", STRING, 100)
+      ),
+      table("Test2").columns(
+        column("id", BIG_INTEGER).autoNumbered(1),
+        column("val", STRING, 100)
+      )
+    );
+```
+
 ## The final code
 
 ```
