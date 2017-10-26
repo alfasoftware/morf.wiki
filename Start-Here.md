@@ -72,6 +72,8 @@ Collection<Class<? extends UpgradeStep>> upgradeSteps = new HashSet<>();
 Deployment.deploySchema(targetSchema, upgradeSteps, connectionResources);
 ```
 
+Note that those `upgradeSteps` are not actually run.  In an initial database deployment, they are simply automatically marked as completed and the database is initialised directly to the target position.
+
 Add the following afterwards to open the H2 inspector so you can see the database schema:
 
 ```
@@ -149,7 +151,7 @@ import static org.alfasoftware.morf.sql.SqlUtils.tableRef;
   }
 ```
 
-Add your upgrade to the "master" list of upgrades:
+Add your upgrade to the "master" set of upgrades:
 
 ```
 upgradeSteps.add(CreateTest3.class);
@@ -161,6 +163,10 @@ And finally run the upgrade and view your handiwork:
 new SqlScriptExecutorProvider(connectionResources).get().execute(Upgrade.createPath(targetSchema, upgradeSteps, connectionResources).getSql());
 new H2DatabaseInspector(connectionResources).inspect();
 ```
+
+## Define initial upgrades
+
+When deploying a mature application with an existing chain of upgrade steps, you want to call `Deployment` with the existing set, so these can be marked processed on startup.  The final code below shows this in action.
 
 ## The final code
 
