@@ -160,7 +160,8 @@ upgradeSteps.add(CreateTest3.class);
 And finally run the upgrade and view your handiwork:
 
 ```
-new SqlScriptExecutorProvider(connectionResources).get().execute(Upgrade.createPath(targetSchema, upgradeSteps, connectionResources).getSql());
+new SqlScriptExecutorProvider(connectionResources).get()
+  .execute(Upgrade.createPath(targetSchema, upgradeSteps, connectionResources).getSql());
 new H2DatabaseInspector(connectionResources).inspect();
 ```
 
