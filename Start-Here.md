@@ -10,6 +10,7 @@ You will need the following on your classpath:
 
 * `morf-core.jar`
 * The JAR for your target database platform.  If you want to just play without needing to set up a physical database, just use `morf-h2.jar` to use an in-memory database.
+* The JDBC driver jar for your target database platform. (Morf does not include dependencies on JDBC drivers)
 
 ## Define your schema
 
