@@ -18,8 +18,8 @@ Create a class with a `main` method.
 
 First, we need to tell Morf what your __target__ database schema should look like.  This is used for several things:
 
-* __Initial deployment__.  It is possible to integration Morf with an existing application with an existing database structure, and Morf will recreate that initial schema on startup.  You don't need to create an "init" upgrade step which creates that position.
-* __Forward verification__. Verifying that the new/unprocessed upgrade steps, when applied to the current schema, will produce the target schema.  Morf checks your unprocessed upgrade steps and confirms that they will result in the target schema _before doing anything_.  This is a powerful protection against broken upgrade steps.
+* __Initial deployment__.  It is possible to integrate Morf with an existing application with an existing database structure, and Morf will recreate that initial schema on startup.  You don't need to create an "init" upgrade step which creates that position.
+* __Forward verification__. Verifying that new/unprocessed upgrade steps, when applied to the current schema, will produce the target schema.  Morf checks your unprocessed upgrade steps and confirms that they will result in the target schema _before doing anything_.  This is a powerful protection against broken upgrade steps.
 * __Reverse verification__. Verifying that _reverse_ applying the new/unprocessed upgrades steps to the target schema results in the _current_ schema.  This is a belt-and-braces additional check which can show up some specific types of upgrade step problem.
 
 To define the schema, add the following:
