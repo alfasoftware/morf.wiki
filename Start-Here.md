@@ -4,7 +4,7 @@ We are still in the progress of documenting Morf as a standalone product. It pre
 
 ## Get Morf
 
-We are not deploying patches to Maven Central yet.  To build the JARs, download the code and run the Maven build.  There's nothing particularly unusual, and it should just work out of the box.
+We are not deploying releases to Maven Central yet.  To build the JARs, download the code and run the Maven build.  There's nothing particularly unusual, and it should just work out of the box.
 
 You will need the following on your classpath:
 
