@@ -107,7 +107,7 @@ Generally, exceptions should be allowed to propagate.  However, as above, if you
 Use standard library exceptions where appropriate and where they make sense. Only define new exceptions if there is a need to differentiate them from the standard library ones or if there isn't a meaningful standard exception.
 
 ### Checked Exceptions
-Checked exceptions should usually not be included in method signatures.  If a checked exception is caught and should be propagated, wrap it in a `RuntimeException`.  Guava's `Throwables` has some useful utilities for this.
+Checked exceptions should _usually_ not be included in method signatures unless handling of a specific exception _must always be considered_ in calling the method and _could be recoverable_.  This tends to be a far rarer occurrence than was perhaps expected.  In other cases, if a checked exception is caught and should be propagated, wrap it in a `RuntimeException`.  Guava's `Throwables` has some useful utilities for this.
 
 This should apply to all categories of I/O exception (e.g. `SqlException` or `IOException`) or reflection exceptions (e.g. `IllegalAccessException`), which rarely represent anything recoverable at the low level.
 
@@ -139,7 +139,7 @@ try {
 The interrupted flag can then be checked higher up the stack to determine if processing should be aborted.
 
 ## Logging
-Morf currently uses **Log4J** (although this may change prior to 1.0.0).
+Morf currently uses the **Commons Logging** API (although this [may change to slf4J](https://github.com/alfasoftware/morf/issues/9) prior to 1.0.0) and uses Log4J for logging in tests.
 
 Be judicious in the use of `INFO` level logging.  Excessive logging is a performance drag.
 
