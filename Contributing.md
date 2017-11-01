@@ -6,7 +6,7 @@ Please [check to see if it's already been reported](https://github.com/alfasoftw
 
 ## Pull requests
 
-All new contributors will be asked to sign our [Contributor Agreement](Contributor-Agreement) as part of the pull request approval process.  Please read this first.
+Before we can accept pull requests, sll new contributors will be asked to sign our [Contributor Agreement](Contributor-Agreement) as part of the pull request approval process.  Please read this first.
 
 Please also make sure you have read the [coding standards](Coding-Standards).
 
