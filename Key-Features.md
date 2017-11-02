@@ -32,7 +32,7 @@ Compared to two commonly available alternatives, [Liquibase](http://www.liquibas
 
 Because it is opinionated, you may find Morf limits you in some situations.  Consider carefully whether Morf suits your requirements if any of the following apply to you:
 
-* You have a specific, tuned existing schema (it's unlikely that Morf supports all the column types and features you use, although more can, of course, be added, and if you want to contribute those changes we wouldbe be extremely grateful).
+* You have a specific, tuned existing schema (it's unlikely that Morf supports all the column types and features you use, although more can, of course, be added, and if you want to contribute those changes we would be extremely grateful).
 * You only ever deploy (and only ever _intend_ to deploy) to one database platform. Other tools may give you more options.
 * Need stored procedures, triggers and other advanced features (Morf does not support them)
 
