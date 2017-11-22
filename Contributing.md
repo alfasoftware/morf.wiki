@@ -6,18 +6,15 @@ Please [check to see if it's already been reported](https://github.com/alfasoftw
 
 ## Pull requests
 
-Before we can accept pull requests, please:
+Pull requests are extremely welcome.  Please read on if you are interested in contributing directly to the code.
+
+### Before submitting a pull request
+
+Before submitting, please:
 
  - Ensure you have read, signed and submitted the [Contributor Agreement](Contributor-Agreement).
  - Ensure you have read the [coding standards](Coding-Standards).
-
-All submissions will be subject to the following review process, where each step is iterative:
-
- 1. Must pass the Travis build
- 1. Sonar metrics should be acceptable (currently impossible - see [#31](https://github.com/alfasoftware/morf/issues/31))
- 1. A maintainer will perform a code review on the pull request to ensure coding standards, quality of testing etc.
- 1. A maintainer from Alfa will merge the pull request to our integration testing branch and subject it to a suite of closed-source integration tests.  These ensure that the changes do not cause regressions in our commercial products.  If there are any failures at this stage, this will be treated as a gap in the tests - really nothing should fail at this stage!
- 1. On success, the pull request will be merged.
+ - Make sure you understand the process detailed below.
 
 ### Bug fixes & documentation improvements
 
@@ -31,3 +28,13 @@ No new features will be added without advance design and approval, and no featur
 - Create a new [issue](https://github.com/alfasoftware/morf/issues), explaining your idea, so the community can discuss the requirements and approach. Once there is agreement, you will be welcome to submit a pull request with the changes.
 
 A mailing list will be added soon to make discussions easier.
+
+### Review process
+
+All submissions will be subject to the following review process, where each step is iterative:
+
+ 1. Must pass the Travis build
+ 1. Sonar metrics should be acceptable (currently impossible - see [#31](https://github.com/alfasoftware/morf/issues/31))
+ 1. A maintainer will perform a code review on the pull request to ensure coding standards, quality of testing etc.
+ 1. A maintainer from Alfa will merge the pull request to our integration testing branch and subject it to a suite of closed-source integration tests.  These ensure that the changes do not cause regressions in our commercial products.  If there are any failures at this stage, this will be treated as a gap in the tests - really nothing should fail at this stage!
+ 1. On success, the pull request will be merged.
