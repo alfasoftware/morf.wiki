@@ -6,9 +6,18 @@ Please [check to see if it's already been reported](https://github.com/alfasoftw
 
 ## Pull requests
 
-Before we can accept pull requests, all new contributors will be asked to sign our [Contributor Agreement](Contributor-Agreement) as part of the pull request approval process.  Please read this first.
+Before we can accept pull requests, please:
 
-Please also make sure you have read the [coding standards](Coding-Standards).
+ - Ensure you have read, signed and submitted the [Contributor Agreement](Contributor-Agreement).
+ - Ensure you have read the [coding standards](Coding-Standards).
+
+All submissions will be subject to the following review process, where each step is iterative:
+
+ 1. Must pass the Travis build
+ 1. Sonar metrics should be acceptable (currently impossible - see [#31](https://github.com/alfasoftware/morf/issues/31)
+ 1. A maintainer will perform a code review on the pull request to ensure coding standards, quality of testing etc.
+ 1. A maintainer from Alfa will merge the pull request to our integration testing branch and subject it to a suite of closed-source integration tests.  These ensure that the changes do not cause regressions in our commercial products.  If there are any failures at this stage, this will be treated as a gap in the tests - really nothing should fail at this stage!
+ 1. On success, the pull request will be merged.
 
 ### Bug fixes & documentation improvements
 
