@@ -14,7 +14,7 @@ Before we can accept pull requests, please:
 All submissions will be subject to the following review process, where each step is iterative:
 
  1. Must pass the Travis build
- 1. Sonar metrics should be acceptable (currently impossible - see [#31](https://github.com/alfasoftware/morf/issues/31)
+ 1. Sonar metrics should be acceptable (currently impossible - see [#31](https://github.com/alfasoftware/morf/issues/31))
  1. A maintainer will perform a code review on the pull request to ensure coding standards, quality of testing etc.
  1. A maintainer from Alfa will merge the pull request to our integration testing branch and subject it to a suite of closed-source integration tests.  These ensure that the changes do not cause regressions in our commercial products.  If there are any failures at this stage, this will be treated as a gap in the tests - really nothing should fail at this stage!
  1. On success, the pull request will be merged.
