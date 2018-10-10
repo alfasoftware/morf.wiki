@@ -143,7 +143,7 @@ Morf currently uses the **Commons Logging** API (although this [may change to sl
 
 Be judicious in the use of `INFO` level logging.  Excessive logging is a performance drag.
 
-If there is a cost in constructing the debug string, ensure that `TRACE` and `DEBUG` logging is wrapped appriately:
+If there is a cost in constructing the debug string, ensure that `TRACE` and `DEBUG` logging is wrapped appropriately:
 
 ~~~~
 if (log.isDebugEnabled()) log.debug(createComplexString(foo));
