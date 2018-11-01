@@ -4,13 +4,38 @@ We are still in the progress of documenting Morf as a standalone product. It pre
 
 ## Get Morf
 
-We are not deploying releases to Maven Central yet.  To build the JARs, download the code and run the Maven build.  There's nothing particularly unusual, and it should just work out of the box.
+There are no releases in Maven Central yet, so you need to grab a snapshot from Sonatype.  Add the repository to your POM:
 
-You will need the following on your classpath:
+```
+  <repositories>
+    <repository>
+      <id>oss.sonatype.org-snapshot</id>
+      <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </repository>
+  </repositories>
+```
 
-* `morf-core.jar`
-* The JAR for your target database platform.  If you want to just play without needing to set up a physical database, just use `morf-h2.jar` to use an in-memory database.
-* The JDBC driver jar for your target database platform. (Morf does not include dependencies on JDBC drivers)
+Then add Morf to your dependencies:
+
+```
+<dependency>
+    <groupId>org.alfasoftware</groupId>
+    <artifactId>morf-core</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+</dependency>
+```
+
+Plus H2 database support. Our tutorial will use the H2 in-memory database for convenience:
+
+```
+<dependency>
+    <groupId>org.alfasoftware</groupId>
+    <artifactId>morf-h2</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+</dependency>
+```
 
 ## Tutorial
 
