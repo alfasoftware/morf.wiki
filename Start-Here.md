@@ -7,14 +7,14 @@ We are still in the progress of documenting Morf as a standalone product. It pre
 There are no releases in Maven Central yet, so you need to grab a snapshot from Sonatype.  Add the repository to your POM:
 
 ```
-  <repositories>
-    <repository>
-      <id>oss.sonatype.org-snapshot</id>
-      <url>http://oss.sonatype.org/content/repositories/snapshots</url>
-      <releases><enabled>false</enabled></releases>
-      <snapshots><enabled>true</enabled></snapshots>
-    </repository>
-  </repositories>
+<repositories>
+  <repository>
+    <id>oss.sonatype.org-snapshot</id>
+    <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+    <releases><enabled>false</enabled></releases>
+    <snapshots><enabled>true</enabled></snapshots>
+  </repository> 
+</repositories>
 ```
 
 Then add Morf to your dependencies:
@@ -75,20 +75,21 @@ Schema targetSchema = schema(
 );
 ```
 
-This defines two tables called `Test1` and `Test2`, plus two essential tables which are used by Morf itself: `UpgradeAudit` and `DeployedViews`.
+This defines two tables called `Test1` and `Test2`, plus two essential tables which are used by Morf itself: `UpgradeAudit` and `DeployedViews`.  Note that this doesn't actually do anything; we're just defining the schema here, not deploying it.
 
-Note that this doesn't actually do anything; we're just defining the schema here, not deploying it.  Usually you will define this schema somewhere centrally in your application, perhaps as a singleton.
+> Usually you would define this schema somewhere centrally in your application, perhaps as a singleton. If you have a large number of developers, you can avoid conflicts and maintain good encapsulation using tools such as [Guice](https://github.com/google/guice) [multibindings](https://github.com/google/guice/wiki/Multibindings) to contribute sets of `Table` and `View`, then constructing the `Schema` at run time.  For now, though, we'll keep things simple.
 
 ### 2. Define your initial list of upgrade steps.
 
 An `UpgradeStep` in Morf is equivalent to a "migration" in some similar tools.
 
-We're going to start with an empty list of upgrades, and rely on Morf's `Deployment` feature to initialise the database.
+We're going to start with an empty list of `UpgradeStep`s, and rely on Morf's `Deployment` feature to initialise the database.
 
 ```
 // No initial upgrades
 Collection<Class<? extends UpgradeStep>> upgradeSteps = new HashSet<>();
 ```
+> As with your `Schema`, in practice you would most likely declare this in a central location, and add new `UpgradeStep`s each time you wish to add a migration.  Again, [Guice](https://github.com/google/guice) [multibindings](https://github.com/google/guice/wiki/Multibindings) are a great way of contributing these across your application without maintaining a monolithic single class which is a constant source of merge conflicts.
 
 ### 3. Specify database connection
 
@@ -102,6 +103,7 @@ connectionResources.setDatabaseName("test");
 connectionResources.setUserName("test");
 connectionResources.setPassword("test");
 ```
+> There are various other ways of doing this, but as a rule you will want these settings to come from run-time configuration.
 
 ### 4. Deploy the initial schema
 
@@ -118,6 +120,8 @@ Now add the following to open the H2 inspector so you can see the database schem
 new H2DatabaseInspector(connectionResources).inspect();
 ```
 Now run the code! You should see the H2 inspector showing that your schema has been deployed.  When you exit the inspector, the in-memory database will be destroyed.
+
+> In the complete solution ([`TestStartHere`](https://github.com/alfasoftware/morf/blob/master/morf-integration-test/src/test/java/org/alfasoftware/morf/examples/TestStartHere.java)) we replace this with some assertions which actually check the database schema.
 
 ### 5. Add an `UpgradeStep`
 
@@ -148,7 +152,7 @@ A couple of things to note here:
 - You don't have to define your next `Schema` by extending the previous one in this way.  We're just using Morf's `Schema` manipulation tools for this demonstration.  In practice, you only need one `Schema` in your application: the target one.
 - We have defined both a new `Table` and a new `View`.  Views are created automatically as require; no `UpgradeStep`s are needed.  However, we now need to define an `UpgradeStep` to create the `Test3` table.
 
-Add the following inner class to define the upgrade:
+Now add the following inner class to define the upgrade:
 
 ```
 import static org.alfasoftware.morf.sql.SqlUtils.field;
