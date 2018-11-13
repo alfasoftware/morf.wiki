@@ -1,1 +1,1 @@
-&copy; 2017 Alfa Financial Software
+&copy; 2017-2018 Alfa Financial Software
