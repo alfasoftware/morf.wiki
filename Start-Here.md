@@ -4,26 +4,13 @@ We are still in the progress of documenting Morf as a standalone product. It pre
 
 ## Get Morf
 
-There are no releases in Maven Central yet, so you need to grab a snapshot from Sonatype.  Add the repository to your POM:
-
-```
-<repositories>
-  <repository>
-    <id>oss.sonatype.org-snapshot</id>
-    <url>http://oss.sonatype.org/content/repositories/snapshots</url>
-    <releases><enabled>false</enabled></releases>
-    <snapshots><enabled>true</enabled></snapshots>
-  </repository> 
-</repositories>
-```
-
-Then add Morf to your dependencies:
+Maven:
 
 ```
 <dependency>
     <groupId>org.alfasoftware</groupId>
     <artifactId>morf-core</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.3</version>
 </dependency>
 ```
 
@@ -33,7 +20,7 @@ Plus H2 database support. Our tutorial will use the H2 in-memory database for co
 <dependency>
     <groupId>org.alfasoftware</groupId>
     <artifactId>morf-h2</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.3</version>
 </dependency>
 ```
 
