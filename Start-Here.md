@@ -144,8 +144,18 @@ Now add the following inner class to define the upgrade:
 ```
 import static org.alfasoftware.morf.sql.SqlUtils.field;
 import static org.alfasoftware.morf.sql.SqlUtils.insert;
+import static org.alfasoftware.morf.sql.SqlUtils.literal;
 import static org.alfasoftware.morf.sql.SqlUtils.select;
 import static org.alfasoftware.morf.sql.SqlUtils.tableRef;
+
+import org.alfasoftware.morf.upgrade.DataEditor;
+import org.alfasoftware.morf.upgrade.SchemaEditor;
+import org.alfasoftware.morf.upgrade.Sequence;
+import org.alfasoftware.morf.upgrade.TableContribution;
+import org.alfasoftware.morf.upgrade.UUID;
+import org.alfasoftware.morf.upgrade.UpgradeStep;
+import org.alfasoftware.morf.upgrade.Version;
+
 ...
   @Sequence(1496853841)
   @UUID("d962f6d0-6bfe-4c9f-847b-6319ad99ba54")
@@ -166,8 +176,8 @@ import static org.alfasoftware.morf.sql.SqlUtils.tableRef;
     public void execute(SchemaEditor schema, DataEditor data) {
       schema.addTable(
         table("Test3").columns(
-          column("id", BIG_INTEGER).autoNumbered(1),
-          column("val", STRING, 100)
+          column("id", DataType.BIG_INTEGER).autoNumbered(1),
+          column("val", DataType.STRING, 100)
         )
       );
       data.executeStatement(
