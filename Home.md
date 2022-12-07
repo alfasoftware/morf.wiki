@@ -2,7 +2,7 @@
 
 ## Status
 
-Morf is currently in a **very early pre-alpha** state.  We are currently in the process of disentangling it from parts of the rest of our stack (notably [Guice](https://github.com/google/guice)) and sorting out some obvious API gremlins for public consumption.  See the [roadmap](Roadmap) for more information.
+Morf is currently on a 1.x series.  We are currently in the process of disentangling it from parts of the rest of our stack (notably [Guice](https://github.com/google/guice)) and sorting out some obvious API gremlins for public consumption.  See the [roadmap](Roadmap) for more information.
 
 Until then, consider the API unstable.
 
